@@ -1,14 +1,21 @@
 const express = require('express');
 const cors = require('cors');
+const PORT = process.env.PORT || 5000;
+
+
 require('dotenv').config();
 
 const connectDB = require('./config/db');
+
 
 const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(cors());
+
+app.use(cors({
+    origin: "*"
+}));
 
 // DB Connection
 connectDB();
@@ -17,6 +24,9 @@ connectDB();
 app.use('/users', require('./routes/userRoutes'));
 app.use('/auth', require('./routes/authRoutes'));
 
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
+
+
+
