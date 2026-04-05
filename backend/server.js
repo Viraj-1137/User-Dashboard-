@@ -21,6 +21,9 @@ app.use(cors({
 connectDB();
 
 // Routes
+app.get('/', (req, res) => {
+    res.send('API is running');
+});
 app.use('/users', require('./routes/userRoutes'));
 app.use('/auth', require('./routes/authRoutes'));
 
